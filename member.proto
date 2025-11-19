@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package member;
+
+service MemberService {
+  rpc CreateMember (CreateMemberRequest) returns (MemberResponse);
+  rpc GetMember (GetMemberRequest) returns (MemberResponse);
+  rpc UpdateMember (UpdateMemberRequest) returns (MemberResponse);
+  rpc DeleteMember (DeleteMemberRequest) returns (DeleteMemberResponse);
+  rpc ListMembers (ListMembersRequest) returns (ListMembersResponse);
+}
+
+message Member {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+  string phone = 4;
+  int64 createdAt = 5;
+}
+
+message CreateMemberRequest {
+  string name = 1;
+  string email = 2;
+  string phone = 3;
+}
+
+message GetMemberRequest {
+  string id = 1;
+}
+
+message UpdateMemberRequest {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+  string phone = 4;
+}
+
+message DeleteMemberRequest {
+  string id = 1;
+}
+
+message MemberResponse {
+  bool success = 1;
+  string message = 2;
+  Member member = 3;
+}
+
+message DeleteMemberResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message ListMembersRequest {
+  int32 page = 1;
+  int32 pageSize = 2;
+}
+
+message ListMembersResponse {
+  bool success = 1;
+  string message = 2;
+  repeated Member members = 3;
+  int32 total = 4;
+}

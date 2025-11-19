@@ -1,0 +1,13 @@
+{
+  "name": "@grpc-microservices/protos",
+  "version": "1.0.0",
+  "description": "Shared gRPC proto definitions",
+  "main": "index.js",
+  "files": [
+    "*.proto",
+    "index.js"
+  ],
+  "keywords": ["grpc", "proto", "protobuf"],
+  "author": "",
+  "license": "MIT"
+}
